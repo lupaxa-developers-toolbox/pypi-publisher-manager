@@ -1,0 +1,17 @@
+# =============================================================================
+# GitHub Linguist
+# =============================================================================
+
+# Versioning / makefile-skills tooling — not project source
+Makefile linguist-vendored
+makefiles.config linguist-vendored
+checkmake.ini linguist-vendored
+.bumpversion.toml linguist-vendored
+
+# Release and test workflows — not project source
+.github/workflows/** linguist-vendored
+
+mkdocs/** linguist-documentation
+overrides/** linguist-documentation
+site/** linguist-generated
+mkdocs/assets/vendor/** linguist-vendored
