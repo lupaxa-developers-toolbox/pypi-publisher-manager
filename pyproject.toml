@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "pypi-publisher-manager"
+name = "lupaxa-pypi-publisher-manager"
 dynamic = ["version"]
 description = "Manage Trusted Publishers on PyPI and TestPyPI from the command line."
 readme = "README.md"

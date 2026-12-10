@@ -14,8 +14,8 @@ PyPI does not yet offer a supported management API for these records, so the too
 ## Install
 
 ```bash
-pip install pypi-publisher-manager
-pip install 'pypi-publisher-manager[browser]'
+pip install lupaxa-pypi-publisher-manager
+pip install 'lupaxa-pypi-publisher-manager[browser]'
 playwright install chromium
 ```
 

@@ -19,7 +19,7 @@ It does not store passwords, recovery codes, or session tokens, and it does not 
 Install the tool and the browser used to talk to the registries:
 
 ```bash
-pip install 'pypi-publisher-manager[browser]'
+pip install 'lupaxa-pypi-publisher-manager[browser]'
 playwright install chromium
 ```
 

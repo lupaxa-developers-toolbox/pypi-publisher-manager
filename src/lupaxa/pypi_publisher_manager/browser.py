@@ -144,7 +144,7 @@ class PlaywrightRegistry:
         try:
             from playwright.sync_api import sync_playwright
         except ImportError as exc:
-            raise InterfaceChanged("Playwright is not installed. Install the browser extra: pip install 'pypi-publisher-manager[browser]', then run playwright install chromium") from exc
+            raise InterfaceChanged("Playwright is not installed. Install the browser extra: pip install 'lupaxa-pypi-publisher-manager[browser]', then run playwright install chromium") from exc
         return _Browser(sync_playwright, profile_dir(self.name), headless and not interactive, self.timeout_seconds, self.retries)
 
     def _read_status(self, page: Any) -> AuthStatus:
