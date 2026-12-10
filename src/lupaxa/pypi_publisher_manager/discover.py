@@ -6,6 +6,7 @@ import re
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlparse
 
 from lupaxa.pypi_publisher_manager.errors import ValidationFailure
 from lupaxa.pypi_publisher_manager.normalise import normalise_package_name
@@ -250,11 +251,20 @@ def _registries_from_urls(urls: list[str]) -> tuple[str, ...]:
         return ("pypi",)
     names: list[str] = []
     for url in urls:
-        if "test.pypi.org" in url and "testpypi" not in names:
-            names.append("testpypi")
-        elif "pypi.org" in url and "test.pypi.org" not in url and "pypi" not in names:
-            names.append("pypi")
+        registry = _registry_for_host(urlparse(url).hostname)
+        if registry and registry not in names:
+            names.append(registry)
     return tuple(names) or ("pypi",)
+
+
+def _registry_for_host(hostname: str | None) -> str | None:
+    """Map a parsed repository-url host to a registry. The path is ignored."""
+    host = (hostname or "").lower().rstrip(".")
+    if host == "test.pypi.org":
+        return "testpypi"
+    if host in {"pypi.org", "upload.pypi.org"}:
+        return "pypi"
+    return None
 
 
 def git_remote_text(root: Path) -> str:

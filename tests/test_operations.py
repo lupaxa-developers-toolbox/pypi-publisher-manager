@@ -91,6 +91,15 @@ def test_environment_column_is_read() -> None:
     unrestricted = publishers_from_rows("pypi", [blank], complete=True)
     assert unrestricted.publishers[0].environment is None
     assert "environment" not in unrestricted.publishers[0].unavailable
+    assert interpret_publisher_row(cells, ["https://evil.example/github.com/lupaxa/demo"], headers) is None
+
+
+def test_repository_url_uses_the_host() -> None:
+    from lupaxa.pypi_publisher_manager.discover import _registries_from_urls
+
+    assert _registries_from_urls(["https://test.pypi.org/legacy/"]) == ("testpypi",)
+    assert _registries_from_urls(["https://upload.pypi.org/legacy/"]) == ("pypi",)
+    assert _registries_from_urls(["https://evil.example/test.pypi.org"]) == ("pypi",)
 
 
 def test_workflow_is_required_when_none_can_be_found() -> None:

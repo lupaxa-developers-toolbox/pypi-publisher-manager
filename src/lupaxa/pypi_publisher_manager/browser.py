@@ -11,6 +11,7 @@ import os
 import shutil
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 from lupaxa.pypi_publisher_manager.config import BUILTIN_URLS
 from lupaxa.pypi_publisher_manager.errors import AuthenticationFailure, InterfaceChanged, PermissionFailure, UnsupportedOperation
@@ -239,14 +240,20 @@ class PlaywrightRegistry:
         return matches[0]
 
 
+def _github_path(link: str) -> list[str]:
+    """Return the path parts of a github.com link. Other hosts are ignored."""
+    parsed = urlparse(link)
+    if (parsed.hostname or "").lower().rstrip(".") != "github.com":
+        return []
+    return [part for part in parsed.path.split("/") if part]
+
+
 def interpret_publisher_row(cells: list[str], links: list[str], headers: list[str] | None = None) -> dict[str, str] | None:
     """Map a publishing-table row onto publisher fields. Unknown layouts return None."""
-    github = [link for link in links if "github.com/" in link]
+    github = [(link, path) for link in links if len(path := _github_path(link)) >= 2]
     if not cells or not github:
         return None
-    parts = [part for part in github[0].split("github.com/")[-1].split("/") if part]
-    if len(parts) < 2:
-        return None
+    link, parts = github[0]
     labelled = {header.strip().lower(): cell for header, cell in zip(headers or [], cells, strict=False)}
     workflow = labelled.get("workflow filename") or labelled.get("workflow name") or labelled.get("workflow") or ""
     if not workflow:
@@ -264,7 +271,7 @@ def interpret_publisher_row(cells: list[str], links: list[str], headers: list[st
         "owner": labelled.get("owner") or parts[0],
         "repository": (labelled.get("repository name") or labelled.get("repository") or parts[1]).removesuffix(".git"),
         "workflow": workflow,
-        "repository_url": github[0],
+        "repository_url": link,
     }
     if "environment name" in labelled or "environment" in labelled:
         row["environment"] = labelled.get("environment name", labelled.get("environment", "")).strip()

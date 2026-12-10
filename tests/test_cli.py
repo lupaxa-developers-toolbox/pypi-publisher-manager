@@ -89,4 +89,6 @@ def test_export_json_has_no_session_material(backend: Path, capsys: pytest.Captu
     document = json.loads(capsys.readouterr().out)
     assert document["format_version"] == 1
     assert len(document["publishers"]) == 2
-    assert "cookie" not in capsys.readouterr().out.lower() if False else "session" not in json.dumps(document)
+    text = json.dumps(document).lower()
+    assert "cookie" not in text
+    assert "session" not in text

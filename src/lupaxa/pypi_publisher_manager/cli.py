@@ -21,8 +21,6 @@ from lupaxa.pypi_publisher_manager.output import diagnostic, emit, emit_results,
 from lupaxa.pypi_publisher_manager.registry import MemoryRegistry, RegistryClient, load_memory_file
 from lupaxa.pypi_publisher_manager.version import get_version
 
-_MODIFYING = {"create", "delete", "update", "sync", "import"}
-
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI and return a documented exit code."""
